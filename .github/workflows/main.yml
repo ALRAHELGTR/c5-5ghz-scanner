@@ -1,0 +1,20 @@
+name: build
+on: [workflow_dispatch, push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install platformio esptool
+      - run: pio run -e esp32c5
+      - name: merge
+        run: |
+          cd .pio/build/esp32c5
+          python -m esptool --chip esp32c5 merge_bin -o ../../../C5-5GHz-Scanner.bin 0x2000 bootloader.bin 0x8000 partitions.bin 0x10000 firmware.bin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: C5-5GHz-Scanner
+          path: C5-5GHz-Scanner.bin
