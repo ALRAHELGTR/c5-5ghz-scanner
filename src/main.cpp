@@ -20,16 +20,16 @@
 #define LINK_BAUD 115200
 #define SCAN_PAUSE_MS 1500
 
-HardwareSerial link(1);
+HardwareSerial uplink(1);
 
 static void emit(const String &s) {
     Serial.println(s); // USB (for your own monitoring)
-    link.println(s);   // to the CYD
+    uplink.println(s); // to the CYD
 }
 
 void setup() {
     Serial.begin(115200);
-    link.begin(LINK_BAUD, SERIAL_8N1, LINK_RX, LINK_TX);
+    uplink.begin(LINK_BAUD, SERIAL_8N1, LINK_RX, LINK_TX);
 
     WiFi.mode(WIFI_STA);
     WiFi.disconnect(true);
@@ -48,7 +48,7 @@ void loop() {
     emit("SCAN:" + String(n));
     for (int i = 0; i < n; i++) {
         String ssid = WiFi.SSID(i);
-        ssid.replace("|", " "); // keep the delimiter safe
+        ssid.replace("|", " ");
         ssid.replace("\r", " ");
         ssid.replace("\n", " ");
         if (ssid.length() == 0) ssid = "<hidden>";
