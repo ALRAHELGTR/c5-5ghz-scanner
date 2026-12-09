@@ -9,6 +9,12 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install platformio esptool
+      - name: boards
+        run: |
+          git clone --depth 1 https://github.com/BruceDevices/firmware bruce
+          mkdir -p boards
+          cp -r bruce/boards/_jsonfiles boards/_jsonfiles
+          ls boards/_jsonfiles
       - run: pio run -e esp32c5
       - name: merge
         run: |
